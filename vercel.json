@@ -3,7 +3,7 @@
     "version": 2,
     "framework": null,
     "installCommand": "npm install",
-    "buildCommand": "npm run build",
+    "buildCommand": "npm run build && rm -f public/index.php public/.htaccess",
     "outputDirectory": "public",
     "regions": ["sin1"],
     "functions": {
@@ -11,16 +11,9 @@
             "runtime": "vercel-php@0.9.0"
         }
     },
-    "redirects": [
-        {
-            "source": "/index.php",
-            "destination": "/",
-            "permanent": true
-        }
-    ],
     "rewrites": [
         {
-            "source": "/(.*)",
+            "source": "/((?!api/).*)",
             "destination": "/api/index.php"
         }
     ],
